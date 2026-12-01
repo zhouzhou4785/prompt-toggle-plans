@@ -1,0 +1,11 @@
+{
+    "display_name": "预设勾选方案",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "zhouzhou4785",
+    "homePage": "https://github.com/zhouzhou4785/prompt-toggle-plans",
+    "version": "1.0.0"
+}
