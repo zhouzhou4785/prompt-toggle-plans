@@ -2,28 +2,49 @@
     --plan-control: 24px;
     position: relative;
     display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) repeat(2, var(--plan-control));
     box-sizing: border-box;
     width: 100%;
     max-width: 21rem;
     min-width: 0;
-    gap: 3px;
+    gap: 3px 4px;
+    align-items: center;
     margin: 5px 0;
     padding: 4px 5px;
     border: 1px solid var(--SmartThemeBorderColor, #7777);
     border-radius: 5px;
 }
 #st-prompt-toggle-plans .st-plan-row {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 0;
+    display: contents;
 }
 #st-prompt-toggle-plans strong {
-    flex: 0 0 var(--plan-control);
-    font-size: 12px;
+    grid-column: 1;
+    font-size: 18px;
+    font-weight: 700;
     line-height: 1;
     white-space: nowrap;
-    text-align: center;
+    text-align: start;
+}
+#st-prompt-toggle-plans input,
+#st-prompt-toggle-plans .st-plan-picker {
+    grid-column: 2;
+}
+#st-prompt-toggle-plans .st-plan-picker {
+    position: relative;
+    display: grid;
+    min-width: 0;
+}
+#st-prompt-toggle-plans .st-plan-picker::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
 }
 #st-prompt-toggle-plans :is(select, input, button) {
     box-sizing: border-box;
@@ -32,17 +53,24 @@
     margin: 0;
 }
 #st-prompt-toggle-plans :is(select, input) {
-    flex: 1 1 0;
     min-width: 0;
-    width: 0;
+    width: 100%;
     padding: 0 5px;
+    border-inline-width: 1px;
+    text-indent: 0;
+    text-align: start;
+    font-family: inherit;
     font-size: 13px;
     line-height: normal;
+}
+#st-prompt-toggle-plans select {
+    appearance: none;
+    background-image: none;
+    padding-right: 20px;
 }
 #st-prompt-toggle-plans button {
     display: inline-grid;
     place-items: center;
-    flex: 0 0 var(--plan-control);
     width: var(--plan-control);
     min-width: var(--plan-control);
     padding: 0;

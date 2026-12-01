@@ -89,7 +89,7 @@ function mount() {
             </button>
         </div>
         <div class="st-plan-row">
-            <select aria-label="已保存的方案"></select>
+            <span class="st-plan-picker"><select aria-label="已保存的方案"></select></span>
             <button type="button" class="menu_button" data-action="apply" aria-label="应用" title="应用">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12 5 5 11-11"/></svg>
             </button>
