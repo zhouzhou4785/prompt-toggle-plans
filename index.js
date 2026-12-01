@@ -79,8 +79,8 @@ function mount() {
     panel.id = 'st-prompt-toggle-plans';
     panel.setAttribute('aria-label', '方案');
     panel.innerHTML = `
+        <strong>方案</strong>
         <div class="st-plan-row">
-            <strong>方案</strong>
             <input class="text_pole" aria-label="方案备注（可选）" placeholder="备注">
             <button type="button" class="menu_button" data-action="save" aria-label="保存" title="保存">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

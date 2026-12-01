@@ -1,33 +1,38 @@
 #st-prompt-toggle-plans {
-    --plan-control: 24px;
+    --plan-control: 26px;
     position: relative;
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) repeat(2, var(--plan-control));
+    grid-template-columns: minmax(0, 1fr);
     box-sizing: border-box;
     width: 100%;
     max-width: 21rem;
     min-width: 0;
-    gap: 3px 4px;
-    align-items: center;
-    margin: 5px 0;
-    padding: 4px 5px;
-    border: 1px solid var(--SmartThemeBorderColor, #7777);
-    border-radius: 5px;
+    gap: 5px;
+    margin: 8px 0;
 }
 #st-prompt-toggle-plans .st-plan-row {
-    display: contents;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(2, var(--plan-control));
+    align-items: center;
+    column-gap: 2px;
+    padding: 1px 3px;
+    border-radius: 7px;
+    border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+    background: color-mix(in srgb, currentColor 5%, transparent);
+}
+#st-prompt-toggle-plans .st-plan-row:focus-within {
+    border-color: color-mix(in srgb, currentColor 42%, transparent);
 }
 #st-prompt-toggle-plans strong {
-    grid-column: 1;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1;
+    margin: 0 0 1px;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
     white-space: nowrap;
     text-align: start;
 }
-#st-prompt-toggle-plans input,
-#st-prompt-toggle-plans .st-plan-picker {
-    grid-column: 2;
+#st-prompt-toggle-plans [data-action="save"] {
+    grid-column: 3;
 }
 #st-prompt-toggle-plans .st-plan-picker {
     position: relative;
@@ -56,7 +61,10 @@
     min-width: 0;
     width: 100%;
     padding: 0 5px;
-    border-inline-width: 1px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: inherit;
     text-indent: 0;
     text-align: start;
     font-family: inherit;
@@ -68,19 +76,44 @@
     background-image: none;
     padding-right: 20px;
 }
+#st-prompt-toggle-plans option {
+    background-color: Field;
+    color: FieldText;
+}
+#st-prompt-toggle-plans input::placeholder {
+    color: color-mix(in srgb, currentColor 68%, transparent);
+}
 #st-prompt-toggle-plans button {
     display: inline-grid;
     place-items: center;
     width: var(--plan-control);
     min-width: var(--plan-control);
     padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    opacity: .8;
+}
+#st-prompt-toggle-plans button:hover:enabled,
+#st-prompt-toggle-plans button:focus-visible {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+#st-prompt-toggle-plans button:disabled {
+    opacity: .35;
+}
+#st-prompt-toggle-plans :is(input, select, button):focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
 }
 #st-prompt-toggle-plans svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
