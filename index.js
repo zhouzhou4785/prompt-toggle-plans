@@ -90,7 +90,12 @@ function mount() {
         </div>
         <div class="st-plan-row">
             <input class="text_pole" aria-label="方案备注（可选）" placeholder="备注（可选）">
-            <button type="button" class="menu_button" data-action="save">保存方案</button>
+            <button type="button" class="menu_button" data-action="save" aria-label="保存" title="保存">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M4 3h13l4 4v14H3V4z M7 3v6h9V3 M7 21v-8h10v8"/>
+                </svg>
+            </button>
         </div>
         <small role="status" aria-live="polite"></small>`;
     // The host places the prompt list inside a horizontal range-control row.
@@ -127,7 +132,7 @@ function mount() {
                 }
                 plans = readPlans(manager, name);
                 ready = true;
-                hint = plans.length ? '' : '先在下方调好提示词开关，再点「保存方案」。';
+                hint = '';
             }
         } catch (error) {
             hint = error.message;

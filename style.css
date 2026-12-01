@@ -37,4 +37,14 @@
 }
 #st-prompt-toggle-plans [hidden],
 #st-prompt-toggle-plans small:empty { display: none; }
+#st-prompt-toggle-plans button[data-action="save"] {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+}
 #st-prompt-toggle-plans small { overflow-wrap: anywhere; }
