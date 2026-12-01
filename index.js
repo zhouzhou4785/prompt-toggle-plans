@@ -77,24 +77,31 @@ function mount() {
     if (!anchor || document.getElementById('st-prompt-toggle-plans')) return;
     const panel = document.createElement('section');
     panel.id = 'st-prompt-toggle-plans';
-    panel.setAttribute('aria-label', '预设勾选方案');
+    panel.setAttribute('aria-label', '预设方案');
     panel.innerHTML = `
-        <strong>勾选方案</strong>
-        <div class="st-plan-row">
-            <select aria-label="当前预设的勾选方案"></select>
-            <button type="button" class="menu_button" data-action="apply">应用</button>
-            <button type="button" class="menu_button" data-action="remove">删除</button>
+        <strong>预设方案</strong>
+        <small class="st-plan-help"></small>
+        <div class="st-plan-row st-plan-saved" hidden>
+            <select aria-label="已保存的方案"></select>
+            <div class="st-plan-actions">
+                <button type="button" class="menu_button" data-action="apply">应用</button>
+                <button type="button" class="menu_button" data-action="remove">删除</button>
+            </div>
         </div>
         <div class="st-plan-row">
             <input class="text_pole" aria-label="方案备注（可选）" placeholder="备注（可选）">
-            <button type="button" class="menu_button" data-action="save">保存当前勾选</button>
+            <button type="button" class="menu_button" data-action="save">保存方案</button>
         </div>
         <small role="status" aria-live="polite"></small>`;
-    anchor.before(panel);
+    // The host places the prompt list inside a horizontal range-control row.
+    const listBlock = anchor.parentElement.matches('.range-block') ? anchor.parentElement : anchor;
+    listBlock.before(panel);
 
     const select = panel.querySelector('select');
     const note = panel.querySelector('input');
     const status = panel.querySelector('[role=status]');
+    const help = panel.querySelector('.st-plan-help');
+    const savedRow = panel.querySelector('.st-plan-saved');
     let shownPreset;
     let switching = false;
     let busy = false;
@@ -103,6 +110,7 @@ function mount() {
     function refresh(preferredName) {
         let plans = [];
         let ready = false;
+        let hint = switching ? '正在读取预设…' : '请先在 AI 回复配置中选择聊天补全预设。';
         const manager = getManager();
         const name = manager?.getSelectedPresetName();
         const samePreset = shownPreset === name;
@@ -119,13 +127,15 @@ function mount() {
                 }
                 plans = readPlans(manager, name);
                 ready = true;
+                hint = plans.length ? '' : '先在下方调好提示词开关，再点「保存方案」。';
             }
         } catch (error) {
-            status.textContent = error.message;
+            hint = error.message;
         }
+        help.textContent = hint;
+        savedRow.hidden = !plans.length;
         select.replaceChildren(...plans.map(plan => new Option(plan.name, plan.name)));
         if (plans.some(plan => plan.name === keep)) select.value = keep;
-        if (!plans.length) select.add(new Option('暂无方案', ''));
         select.disabled = busy || !plans.length;
         note.disabled = busy || !ready;
         for (const button of panel.querySelectorAll('button')) {
@@ -161,7 +171,7 @@ function mount() {
             } else if (action === 'apply') {
                 message = await applyPlan(plan);
             } else if (action === 'remove') {
-                if (!window.confirm('删除勾选方案「' + choice + '」？')) return;
+                if (!window.confirm('删除预设方案「' + choice + '」？')) return;
                 await writePlans(manager, name, plans.filter(item => item !== plan));
                 message = '已删除「' + choice + '」。';
             }
