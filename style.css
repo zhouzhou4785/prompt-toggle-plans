@@ -1,50 +1,76 @@
 #st-prompt-toggle-plans {
+    --plan-control: 24px;
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
     box-sizing: border-box;
     width: 100%;
+    max-width: 21rem;
     min-width: 0;
-    align-self: stretch;
-    gap: 0.35em;
-    margin: 0.6em 0;
-    padding: 0.6em;
+    gap: 3px;
+    margin: 5px 0;
+    padding: 4px 5px;
     border: 1px solid var(--SmartThemeBorderColor, #7777);
-    border-radius: 6px;
+    border-radius: 5px;
 }
 #st-prompt-toggle-plans .st-plan-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35em;
     align-items: center;
+    gap: 4px;
+    min-width: 0;
 }
-#st-prompt-toggle-plans .st-plan-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35em;
+#st-prompt-toggle-plans strong {
+    flex: 0 0 var(--plan-control);
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+}
+#st-prompt-toggle-plans :is(select, input, button) {
+    box-sizing: border-box;
+    height: var(--plan-control);
+    min-height: var(--plan-control);
+    margin: 0;
 }
 #st-prompt-toggle-plans :is(select, input) {
-    box-sizing: border-box;
-    flex: 1 1 11em;
-    width: auto;
-    max-width: 100%;
-    min-width: min(10em, 100%);
-    margin: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    padding: 0 5px;
+    font-size: 13px;
+    line-height: normal;
 }
 #st-prompt-toggle-plans button {
-    width: auto;
-    margin: 0;
-    white-space: nowrap;
-}
-#st-prompt-toggle-plans [hidden],
-#st-prompt-toggle-plans small:empty { display: none; }
-#st-prompt-toggle-plans button[data-action="save"] {
     display: inline-grid;
     place-items: center;
-    box-sizing: border-box;
-    width: 28px;
-    height: 28px;
-    min-width: 28px;
-    min-height: 28px;
+    flex: 0 0 var(--plan-control);
+    width: var(--plan-control);
+    min-width: var(--plan-control);
     padding: 0;
 }
-#st-prompt-toggle-plans small { overflow-wrap: anywhere; }
+#st-prompt-toggle-plans svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#st-prompt-toggle-plans small {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    right: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 2px;
+    padding: 3px 6px;
+    border: 1px solid var(--SmartThemeBorderColor, #7777);
+    border-radius: 4px;
+    background: var(--SmartThemeBlurTintColor, #303136);
+    color: var(--SmartThemeBodyColor, #eee);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+#st-prompt-toggle-plans small:empty { display: none; }

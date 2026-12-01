@@ -77,26 +77,29 @@ function mount() {
     if (!anchor || document.getElementById('st-prompt-toggle-plans')) return;
     const panel = document.createElement('section');
     panel.id = 'st-prompt-toggle-plans';
-    panel.setAttribute('aria-label', '预设方案');
+    panel.setAttribute('aria-label', '方案');
     panel.innerHTML = `
-        <strong>预设方案</strong>
-        <small class="st-plan-help"></small>
-        <div class="st-plan-row st-plan-saved" hidden>
-            <select aria-label="已保存的方案"></select>
-            <div class="st-plan-actions">
-                <button type="button" class="menu_button" data-action="apply">应用</button>
-                <button type="button" class="menu_button" data-action="remove">删除</button>
-            </div>
-        </div>
         <div class="st-plan-row">
-            <input class="text_pole" aria-label="方案备注（可选）" placeholder="备注（可选）">
+            <strong>方案</strong>
+            <input class="text_pole" aria-label="方案备注（可选）" placeholder="备注">
             <button type="button" class="menu_button" data-action="save" aria-label="保存" title="保存">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="M4 3h13l4 4v14H3V4z M7 3v6h9V3 M7 21v-8h10v8"/>
                 </svg>
             </button>
         </div>
+        <div class="st-plan-row">
+            <select aria-label="已保存的方案"></select>
+            <button type="button" class="menu_button" data-action="apply" aria-label="应用" title="应用">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12 5 5 11-11"/></svg>
+            </button>
+            <button type="button" class="menu_button" data-action="remove" aria-label="删除" title="删除">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"/>
+                </svg>
+            </button>
+        </div>
+        <small class="st-plan-help"></small>
         <small role="status" aria-live="polite"></small>`;
     // The host places the prompt list inside a horizontal range-control row.
     const listBlock = anchor.parentElement.matches('.range-block') ? anchor.parentElement : anchor;
@@ -106,7 +109,7 @@ function mount() {
     const note = panel.querySelector('input');
     const status = panel.querySelector('[role=status]');
     const help = panel.querySelector('.st-plan-help');
-    const savedRow = panel.querySelector('.st-plan-saved');
+    let feedbackTimer;
     let shownPreset;
     let switching = false;
     let busy = false;
@@ -138,8 +141,8 @@ function mount() {
             hint = error.message;
         }
         help.textContent = hint;
-        savedRow.hidden = !plans.length;
         select.replaceChildren(...plans.map(plan => new Option(plan.name, plan.name)));
+        if (!plans.length) select.add(new Option('暂无方案', ''));
         if (plans.some(plan => plan.name === keep)) select.value = keep;
         select.disabled = busy || !plans.length;
         note.disabled = busy || !ready;
@@ -156,6 +159,8 @@ function mount() {
         if (!name || name !== shownPreset) return refresh();
         const choice = select.value;
         let preferred;
+        clearTimeout(feedbackTimer);
+        status.textContent = '';
         busy = true;
         refresh(choice);
         try {
@@ -176,7 +181,7 @@ function mount() {
             } else if (action === 'apply') {
                 message = await applyPlan(plan);
             } else if (action === 'remove') {
-                if (!window.confirm('删除预设方案「' + choice + '」？')) return;
+                if (!window.confirm('删除方案「' + choice + '」？')) return;
                 await writePlans(manager, name, plans.filter(item => item !== plan));
                 message = '已删除「' + choice + '」。';
             }
@@ -187,6 +192,7 @@ function mount() {
         } finally {
             busy = false;
             refresh(name === manager.getSelectedPresetName() ? preferred : undefined);
+            if (status.textContent) feedbackTimer = setTimeout(() => { status.textContent = ''; }, 3500);
         }
     });
 
